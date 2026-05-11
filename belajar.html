@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LMS PAI - Haji & Umrah Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+        /* Game Styles */
+        .game-container { touch-action: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .interactive-ui { pointer-events: auto; }
+        .control-btn { background: rgba(255,255,255,0.7); border: 2px solid #333; border-radius: 50%; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: bold; user-select: none; }
+        .control-btn:active { background: rgba(200,200,200,0.9); }
+        
+        /* Sidebar active link custom style */
+        .menu-btn.active { background-color: #064e3b; border-left-color: #facc15; font-weight: bold; color: #ffffff; }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden font-sans text-gray-800">
+
+    <!-- SIDEBAR NAVIGATION (EMERALD THEME) -->
+    <aside class="w-72 bg-emerald-800 text-white flex flex-col shadow-xl z-20 flex-shrink-0">
+        <!-- Header Sidebar -->
+        <div class="p-6 border-b border-emerald-700 bg-emerald-900/50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white text-emerald-800 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">
+                    <i class="fa-solid fa-kaaba"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white">LMS PAI</h1>
+                    <p class="text-emerald-300 text-xs mt-0.5">Zavira Haramain</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu List -->
+        <nav class="flex-1 overflow-y-auto py-2">
+            
+            <!-- BAB 1 -->
+            <div class="px-6 py-3 text-emerald-300 font-bold uppercase text-xs tracking-wider mt-2">Bab 1: Pengantar</div>
+            <ul class="space-y-0.5 mb-2">
+                <li>
+                    <button onclick="navigate('bab1-1', 'materi', 'btn-bab1-1')" id="btn-bab1-1" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-emerald-100 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-file-lines w-4 text-center text-sm opacity-70"></i>
+                        <span class="text-sm font-medium">1.1 Materi Pengantar</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('bab1-game', 'game1', 'btn-bab1-game')" id="btn-bab1-game" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-blue-200 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-person-running w-4 text-center text-sm"></i>
+                        <span class="text-sm font-medium">1.2 Game Petualangan</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('kuis-global', 'kuis', 'btn-bab1-kuis')" id="btn-bab1-kuis" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-yellow-200 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-layer-group w-4 text-center text-sm"></i>
+                        <span class="text-sm font-medium">1.3 Kuis Susun Urutan</span>
+                    </button>
+                </li>
+            </ul>
+
+            <!-- BAB 2 -->
+            <div class="px-6 py-3 text-emerald-300 font-bold uppercase text-xs tracking-wider mt-4 border-t border-emerald-700 pt-5">Bab 2: Miqat & Niat</div>
+            <ul class="space-y-0.5 mb-2">
+                <li>
+                    <button onclick="navigate('bab2-1', 'materi', 'btn-bab2-1')" id="btn-bab2-1" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-emerald-100 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-file-lines w-4 text-center text-sm opacity-70"></i>
+                        <span class="text-sm font-medium">2.1 Materi Miqat</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('bab2-game', 'game2', 'btn-bab2-game')" id="btn-bab2-game" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-indigo-200 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-cloud-arrow-up w-4 text-center text-sm"></i>
+                        <span class="text-sm font-medium">2.2 Game Lompat Miqat</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('kuis-global', 'kuis', 'btn-bab2-kuis')" id="btn-bab2-kuis" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-yellow-200 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-layer-group w-4 text-center text-sm"></i>
+                        <span class="text-sm font-medium">2.3 Kuis Susun Urutan</span>
+                    </button>
+                </li>
+            </ul>
+
+            <!-- BAB 3 -->
+            <div class="px-6 py-3 text-emerald-300 font-bold uppercase text-xs tracking-wider mt-4 border-t border-emerald-700 pt-5">Bab 3: Haji</div>
+            <ul class="space-y-0.5 pb-6">
+                <li>
+                    <button onclick="navigate('bab3-1', 'materi', 'btn-bab3-1')" id="btn-bab3-1" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-emerald-100 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-file-lines w-4 text-center text-sm opacity-70"></i>
+                        <span class="text-sm font-medium">3.1 Tata Cara Haji</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('bab3-game', 'game1', 'btn-bab3-game')" id="btn-bab3-game" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-blue-200 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-person-running w-4 text-center text-sm"></i>
+                        <span class="text-sm font-medium">3.2 Game Petualangan</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('kuis-global', 'kuis', 'btn-bab3-kuis')" id="btn-bab3-kuis" class="menu-btn w-full flex items-center gap-3 px-6 py-2.5 border-l-4 border-transparent text-yellow-200 text-left hover:bg-emerald-700 transition pl-8">
+                        <i class="fa-solid fa-layer-group w-4 text-center text-sm"></i>
+                        <span class="text-sm font-medium">3.3 Kuis Susun Urutan</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 overflow-y-auto bg-white relative w-full">
+        
+        <!-- ================= KONTEN MATERI BAB 1 ================= -->
+        <div id="content-bab1-1" class="content-section max-w-4xl mx-auto p-10 fade-in">
+            <h1 class="text-4xl font-black text-emerald-800 mb-6 border-b-2 border-emerald-100 pb-4">BAB 1: Pengantar</h1>
+            <p class="text-gray-700 mb-8 leading-relaxed text-justify text-lg">
+                Haji dan umrah merupakan ibadah yang memiliki kedudukan penting dalam Islam karena berkaitan langsung dengan rukun Islam dan bentuk penghambaan seorang hamba kepada Allah Swt. Haji adalah ibadah yang wajib dilaksanakan sekali seumur hidup bagi setiap Muslim yang mampu, sedangkan umrah hukumnya sunnah menurut sebagian ulama, meskipun ada juga yang mewajibkannya. Keduanya dilaksanakan di Tanah Suci Makkah dengan rangkaian ibadah tertentu yang telah ditetapkan syariat. Perbedaan utama antara haji dan umrah terletak pada waktu pelaksanaan dan kelengkapan rangkaian ibadahnya. Dengan memahami konsep dasar ini, seseorang akan memiliki landasan yang kuat sebelum melaksanakan ibadah secara praktik.
+            </p>
+            
+            <h2 class="text-2xl font-bold text-gray-800 mt-8 mb-4 border-l-4 border-emerald-500 pl-4">Syarat, Rukun, dan Wajib</h2>
+            <p class="text-gray-700 mb-6 leading-relaxed text-justify">
+                Dalam pelaksanaan haji dan umrah, terdapat ketentuan yang harus dipenuhi agar ibadah tersebut sah dan sempurna. Syarat wajib haji meliputi Islam, baligh, berakal, merdeka, dan mampu baik secara fisik maupun finansial. Rukun haji adalah bagian inti yang tidak boleh ditinggalkan, seperti ihram, wukuf di Arafah, tawaf ifadah, sa’i, dan tahallul. Selain itu, terdapat juga wajib haji yang jika ditinggalkan harus diganti dengan dam, seperti mabit di Muzdalifah dan Mina. Pemahaman terhadap perbedaan antara rukun dan wajib sangat penting agar jamaah dapat melaksanakan ibadah dengan benar. Dengan demikian, ibadah yang dilakukan tidak hanya sah, tetapi juga sempurna sesuai tuntunan syariat. 
+            </p>
+            <p class="text-sm font-semibold text-gray-500 mb-2">Gambar syarat, rukun, dan wajib:</p>
+            <a href="https://ibb.co.com/VpLTHL2W" target="_blank" class="block mb-8">
+                <img src="https://i.ibb.co.com/n8wj3wzs/Screenshot-2026-04-28-180530.png" alt="Screenshot 2026 04 28 180530" border="0" class="rounded-lg shadow-md max-w-full h-auto border hover:shadow-xl transition">
+            </a>
+
+            <h2 class="text-2xl font-bold text-gray-800 mt-8 mb-4 border-l-4 border-emerald-500 pl-4">Persiapan Sebelum Berangkat</h2>
+            <p class="text-gray-700 mb-6 leading-relaxed text-justify">
+                Persiapan sebelum melaksanakan haji dan umrah merupakan tahap penting yang menentukan kelancaran ibadah. Persiapan ini mencakup kesiapan fisik, seperti menjaga kesehatan, serta kesiapan mental untuk menghadapi kondisi di Tanah Suci. Selain itu, jamaah juga perlu mempersiapkan pengetahuan tentang tata cara ibadah agar tidak kebingungan saat pelaksanaan. Perlengkapan seperti pakaian ihram, dokumen perjalanan, dan kebutuhan pribadi juga harus dipersiapkan dengan baik. Tidak kalah penting adalah persiapan spiritual dengan memperbanyak ibadah dan meluruskan niat hanya karena Allah. Dengan persiapan yang matang, pelaksanaan ibadah akan terasa lebih khusyuk dan terarah. 
+            </p>
+            <p class="text-sm font-semibold text-gray-500 mb-2">Video persiapan sebelum berangkat:</p>
+            <div class="my-6 aspect-video bg-black rounded-xl overflow-hidden shadow-lg border-4 border-emerald-50">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/50M-QYYlG6s" title="Persiapan Berangkat" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- ================= KONTEN MATERI BAB 2 ================= -->
+        <div id="content-bab2-1" class="content-section hidden max-w-4xl mx-auto p-10 fade-in">
+            <h1 class="text-4xl font-black text-emerald-800 mb-6 border-b-2 border-emerald-100 pb-4">BAB 2: Miqat dan Niat Ihram</h1>
+            <p class="text-gray-700 mb-8 leading-relaxed text-justify text-lg">
+                Miqat merupakan batas tempat atau waktu yang telah ditentukan untuk memulai ihram dalam ibadah haji dan umrah. Setiap jamaah yang akan melaksanakan ibadah wajib berniat ihram ketika telah sampai di miqat sesuai dengan arah kedatangannya. Niat ihram menjadi penanda dimulainya ibadah dan harus dilakukan dengan kesadaran penuh. Selain niat, jamaah juga dianjurkan untuk mengucapkan talbiyah sebagai bentuk pengagungan kepada Allah. Pemahaman tentang miqat sangat penting agar jamaah tidak melewati batas tanpa berihram. Dengan demikian, ibadah dapat dimulai sesuai dengan ketentuan syariat.
+            </p>
+
+            <h2 class="text-2xl font-bold text-gray-800 mt-8 mb-4 border-l-4 border-emerald-500 pl-4">2.1 Larangan Ihram</h2>
+            <p class="text-gray-700 mb-6 leading-relaxed text-justify">
+                Selama dalam keadaan ihram, terdapat beberapa larangan yang harus dipatuhi oleh jamaah. Larangan tersebut meliputi memakai wangi-wangian, memotong kuku, mencukur rambut, serta melakukan hubungan suami istri. Selain itu, jamaah juga dilarang berburu hewan dan melakukan perbuatan yang dapat merusak kesucian ibadah. Pelanggaran terhadap larangan ini dapat mengharuskan jamaah membayar dam sebagai bentuk denda. Larangan ihram memiliki hikmah untuk melatih kesabaran, pengendalian diri, dan ketaatan kepada Allah. Dengan mematuhi larangan tersebut, jamaah dapat menjaga kesempurnaan ibadahnya.
+            </p>
+            <p class="text-sm font-semibold text-gray-500 mb-2">Gambar:</p>
+            <a href="https://ibb.co.com/VY44Thf7" target="_blank" class="block mb-8">
+                <img src="https://i.ibb.co.com/7tmmKTsw/Screenshot-2026-04-28-181456.png" alt="Screenshot 2026 04 28 181456" border="0" class="rounded-lg shadow-md max-w-full h-auto border hover:shadow-xl transition">
+            </a>
+
+            <h2 class="text-2xl font-bold text-gray-800 mt-8 mb-4 border-l-4 border-emerald-500 pl-4">2.2 Tata Cara Umrah</h2>
+            <p class="text-gray-700 mb-6 leading-relaxed text-justify">
+                Pelaksanaan umrah terdiri dari beberapa rangkaian ibadah yang harus dilakukan secara berurutan. Ibadah dimulai dengan ihram dari miqat disertai niat dan talbiyah. Setelah itu, jamaah melakukan tawaf mengelilingi Ka’bah sebanyak tujuh putaran dengan penuh kekhusyukan. Selanjutnya dilakukan sa’i antara bukit Shafa dan Marwah sebanyak tujuh kali perjalanan. Rangkaian umrah diakhiri dengan tahallul, yaitu mencukur atau memotong sebagian rambut. Dengan mengikuti urutan ini, ibadah umrah dapat dilaksanakan dengan sah dan sesuai tuntunan.
+            </p>
+        </div>
+
+        <!-- ================= KONTEN MATERI BAB 3 ================= -->
+        <div id="content-bab3-1" class="content-section hidden max-w-4xl mx-auto p-10 fade-in">
+            <h1 class="text-4xl font-black text-emerald-800 mb-6 border-b-2 border-emerald-100 pb-4">BAB 3: Tata Cara Haji</h1>
+            <p class="text-gray-700 mb-8 leading-relaxed text-justify text-lg">
+                <span class="font-bold text-emerald-600">3.1</span> Pelaksanaan haji memiliki rangkaian ibadah yang lebih kompleks dibandingkan umrah. Ibadah dimulai dengan ihram, kemudian dilanjutkan dengan wukuf di Arafah yang merupakan puncak haji. Setelah itu, jamaah menuju Muzdalifah untuk mabit dan mengumpulkan batu untuk melempar jumrah. Selanjutnya, jamaah melaksanakan lempar jumrah di Mina, kemudian melakukan tawaf ifadah dan sa’i. Rangkaian haji diakhiri dengan tahallul dan mabit di Mina pada hari-hari tasyrik. Setiap tahapan memiliki makna dan ketentuan yang harus dipahami dengan baik. Dengan mengikuti urutan tersebut, ibadah haji dapat terlaksana secara sempurna.
+            </p>
+        </div>
+
+
+        <!-- ================= WADAH GAME 1 (PETUALANGAN HAJI) ================= -->
+        <div id="global-game1-container" class="content-section hidden w-full h-full relative bg-[#87CEEB] game-container fade-in">
+            <canvas id="gameCanvas1" class="block w-full h-full absolute inset-0"></canvas>
+            <div class="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none z-10">
+                <div class="flex justify-between items-center bg-white/80 p-3 rounded-lg shadow-md max-w-sm mx-auto w-full interactive-ui">
+                    <h1 class="text-xl font-bold text-green-700">🕋 Petualangan Haji</h1>
+                    <div class="text-lg font-bold text-gray-800">Skor: <span id="g1_scoreDisplay">0</span></div>
+                </div>
+
+                <div id="g1_startScreen" class="interactive-ui absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm z-50">
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl text-center max-w-md w-[90%] border-4 border-green-500">
+                        <h2 class="text-3xl font-bold text-green-700 mb-4">Misi Haji</h2>
+                        <p class="text-gray-700 mb-6 text-lg">Bantu Pak Haji berjalan ke depan menuju Ka'bah dan jawab pertanyaan seputar Haji di blok ❓!</p>
+                        <div class="text-left bg-gray-100 p-4 rounded-lg mb-6 text-sm">
+                            <strong>Cara Main:</strong><br>
+                            💻 Keyboard: Panah Kiri/Kanan untuk jalan, Spasi untuk Lompat.<br>
+                            📱 HP/Tablet: Gunakan tombol di layar.
+                        </div>
+                        <button onclick="g1_startGame()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform transition hover:scale-105">Mulai Petualangan</button>
+                    </div>
+                </div>
+
+                <div id="g1_quizModal" class="interactive-ui absolute inset-0 hidden items-center justify-center bg-black/60 backdrop-blur-sm z-50">
+                    <div class="bg-white p-6 rounded-2xl shadow-2xl text-center max-w-md w-[90%] border-4 border-blue-500">
+                        <div class="text-4xl mb-4">❓</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-6" id="g1_questionText">Pertanyaan muncul di sini</h3>
+                        <div class="flex flex-col gap-3" id="g1_answerButtons"></div>
+                        <p id="g1_feedbackText" class="mt-4 font-bold text-lg hidden"></p>
+                    </div>
+                </div>
+
+                <div id="g1_endScreen" class="interactive-ui absolute inset-0 hidden items-center justify-center bg-green-900/80 backdrop-blur-md z-50">
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl text-center max-w-md w-[90%] border-4 border-yellow-400">
+                        <div class="text-6xl mb-4">🕋</div>
+                        <h2 class="text-3xl font-bold text-green-700 mb-2">Alhamdulillah!</h2>
+                        <p class="text-gray-700 mb-6 text-lg">Kamu telah menyelesaikan misi dan tiba di Ka'bah.</p>
+                        <p class="text-2xl font-bold mb-6">Skor Akhir: <span id="g1_finalScore" class="text-blue-600">0</span> / 50</p>
+                        <button onclick="g1_resetGame()" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg">Main Lagi</button>
+                    </div>
+                </div>
+
+                <div class="interactive-ui flex justify-between w-full mt-auto mb-4 px-4 sm:hidden">
+                    <div class="flex gap-4">
+                        <button class="control-btn" id="g1_btnLeft">⬅️</button>
+                        <button class="control-btn" id="g1_btnRight">➡️</button>
+                    </div>
+                    <button class="control-btn" id="g1_btnJump">⬆️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= WADAH GAME 2 (LOMPAT MIQAT ZAMANI) ================= -->
+        <div id="global-game2-container" class="content-section hidden w-full h-full relative game-container fade-in bg-[#1e293b]">
+            <div class="absolute inset-0 flex justify-center items-center w-full h-full p-0 sm:p-4">
+                <div class="relative w-full h-full max-w-[400px] max-h-[700px] sm:h-[90%] sm:rounded-xl shadow-2xl overflow-hidden" style="background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);" id="g2_bgContainer">
+                    <canvas id="gameCanvas2" class="block w-full h-full absolute inset-0"></canvas>
+                    
+                    <div class="absolute inset-0 flex flex-col pointer-events-none z-10">
+                        <div class="absolute top-2 right-2 bg-white/80 px-3 py-1 rounded-full font-bold text-[#0284c7] text-sm shadow-sm" id="g2_monthText">Fase: Bulan Syawal</div>
+                        <div class="absolute top-2 left-2 text-white font-bold text-xl drop-shadow-md">Skor: <span id="g2_scoreVal">0</span></div>
+
+                        <div id="g2_startScreen" class="interactive-ui absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col justify-center items-center p-6 text-center z-50">
+                            <div class="text-6xl mb-2">☁️👳‍♂️☁️</div>
+                            <h1 class="text-3xl font-bold text-white mb-2 drop-shadow-lg">Lompat Miqat Zamani</h1>
+                            <p class="text-white mb-6 text-sm">Naik setinggi mungkin melewati batas waktu haji.<br><br>Pijak awan ❓ untuk kuis Miqat Zamani dan dapatkan <b>Lompatan Super</b>!</p>
+                            <div class="flex gap-4 mb-6">
+                                <div class="bg-white/20 p-2 rounded text-white text-xs">⬅️ Kiri</div>
+                                <div class="bg-white/20 p-2 rounded text-white text-xs">Kanan ➡️</div>
+                            </div>
+                            <button onclick="g2_startGame()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg border-2 border-white transition transform hover:scale-105">Mulai Main</button>
+                        </div>
+
+                        <div id="g2_quizScreen" class="interactive-ui absolute inset-0 bg-black/80 flex flex-col justify-center items-center p-4 text-center z-50 hidden">
+                            <div class="bg-white p-6 rounded-xl w-full max-w-sm shadow-2xl border-4 border-blue-400">
+                                <div class="text-4xl mb-2">❓</div>
+                                <h2 class="text-lg font-bold text-gray-800 mb-4" id="g2_quizQuestion">Pertanyaan...</h2>
+                                <div class="flex flex-col gap-3" id="g2_quizOptions"></div>
+                                <div id="g2_quizFeedback" class="mt-4 font-bold text-lg hidden"></div>
+                            </div>
+                        </div>
+
+                        <div id="g2_gameOverScreen" class="interactive-ui absolute inset-0 bg-red-900/80 backdrop-blur-sm flex flex-col justify-center items-center p-6 text-center z-50 hidden">
+                            <div class="text-6xl mb-4">💥</div>
+                            <h2 class="text-3xl font-bold text-white mb-2">Yaah, Terjatuh!</h2>
+                            <p class="text-white text-lg mb-6">Skor Akhir: <span id="g2_finalScore" class="font-bold text-yellow-300 text-2xl">0</span></p>
+                            <button onclick="g2_resetGame()" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg border-2 border-white transition">Main Lagi</button>
+                        </div>
+                        
+                        <div class="absolute bottom-5 left-0 right-0 flex justify-between px-5 interactive-ui" id="g2_mobileControls">
+                            <div class="w-[70px] h-[70px] bg-white/40 border-2 border-white rounded-full flex justify-center items-center text-3xl backdrop-blur-sm cursor-pointer select-none" id="g2_btnLeft">⬅️</div>
+                            <div class="w-[70px] h-[70px] bg-white/40 border-2 border-white rounded-full flex justify-center items-center text-3xl backdrop-blur-sm cursor-pointer select-none" id="g2_btnRight">➡️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= WADAH KUIS GLOBAL (REACT KE VANILLA) ================= -->
+        <div id="global-kuis-container" class="content-section hidden w-full h-full relative bg-emerald-50 fade-in">
+            <div id="game3-root" class="w-full h-full"></div>
+        </div>
+
+    </main>
+
+    <!-- SCRIPT LOGIKA UTAMA -->
+    <script>
+        // ==========================================
+        // LOGIKA NAVIGASI MENU (LMS ROUTING)
+        // ==========================================
+        function navigate(contentId, type, btnId) {
+            // Reset Sidebar Buttons
+            document.querySelectorAll('.menu-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-emerald-900', 'border-yellow-400', 'text-white', 'font-bold');
+                btn.classList.add('border-transparent', 'text-emerald-100');
+            });
+            
+            // Aktifkan Button Terpilih
+            const activeBtn = document.getElementById(btnId);
+            if(activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-emerald-100');
+                activeBtn.classList.add('active', 'bg-emerald-900', 'border-yellow-400', 'text-white', 'font-bold');
+            }
+
+            // Sembunyikan Semua Seksi
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+
+            // Tampilkan Berdasarkan Tipe
+            if (type === 'materi') {
+                document.getElementById('content-' + contentId).classList.remove('hidden');
+            } else if (type === 'game1') {
+                document.getElementById('global-game1-container').classList.remove('hidden');
+                setTimeout(() => g1_resize(), 50); // Resize canvas agar pas container
+            } else if (type === 'game2') {
+                document.getElementById('global-game2-container').classList.remove('hidden');
+                setTimeout(() => g2_resize(), 50); 
+            } else if (type === 'kuis') {
+                document.getElementById('global-kuis-container').classList.remove('hidden');
+            }
+        }
+
+
+        // ==========================================
+        // GAME 1: PETUALANGAN HAJI (Platformer Bab 1 & 3)
+        // ==========================================
+        const g1_canvas = document.getElementById('gameCanvas1');
+        const g1_ctx = g1_canvas.getContext('2d');
+        const g1_container = document.getElementById('global-game1-container');
+        
+        let g1_gameState = 'START'; 
+        let g1_score = 0;
+        let g1_cameraX = 0;
+        const g1_keys = { left: false, right: false, up: false };
+
+        function g1_resize() {
+            if (!g1_container.classList.contains('hidden')) {
+                g1_canvas.width = g1_container.clientWidth;
+                g1_canvas.height = g1_container.clientHeight;
+            }
+        }
+        window.addEventListener('resize', g1_resize);
+
+        window.addEventListener('keydown', (e) => {
+            if(g1_gameState !== 'PLAY') return;
+            if(e.code === 'ArrowLeft') g1_keys.left = true;
+            if(e.code === 'ArrowRight') g1_keys.right = true;
+            if(e.code === 'Space' || e.code === 'ArrowUp') g1_keys.up = true;
+        });
+        window.addEventListener('keyup', (e) => {
+            if(e.code === 'ArrowLeft') g1_keys.left = false;
+            if(e.code === 'ArrowRight') g1_keys.right = false;
+            if(e.code === 'Space' || e.code === 'ArrowUp') g1_keys.up = false;
+        });
+
+        const g1_addTouch = (id, key) => {
+            const el = document.getElementById(id);
+            if(el){
+                el.addEventListener('touchstart', (e) => { e.preventDefault(); g1_keys[key] = true; }, {passive: false});
+                el.addEventListener('touchend', (e) => { e.preventDefault(); g1_keys[key] = false; }, {passive: false});
+            }
+        };
+        g1_addTouch('g1_btnLeft', 'left'); g1_addTouch('g1_btnRight', 'right'); g1_addTouch('g1_btnJump', 'up');
+
+        const g1_player = {
+            x: 100, y: 100, w: 40, h: 50, vx: 0, vy: 0, speed: 5, jumpPower: -12, gravity: 0.6, grounded: false, facingRight: true,
+            draw() {
+                g1_ctx.save();
+                g1_ctx.translate(this.x + this.w / 2, this.y + this.h);
+                if (!this.facingRight) g1_ctx.scale(-1, 1);
+                let walkOffset = (this.vx !== 0) ? Math.sin(Date.now() / 100) : 0;
+                
+                g1_ctx.strokeStyle = '#333'; g1_ctx.lineWidth = 4; g1_ctx.lineCap = 'round';
+                g1_ctx.beginPath(); g1_ctx.moveTo(-6, -10); g1_ctx.lineTo(-6 + walkOffset * 8, 0); g1_ctx.stroke();
+                g1_ctx.beginPath(); g1_ctx.moveTo(6, -10); g1_ctx.lineTo(6 - walkOffset * 8, 0); g1_ctx.stroke();
+                g1_ctx.beginPath(); g1_ctx.moveTo(0, -30); g1_ctx.lineTo(-10 - walkOffset * 10, -15); g1_ctx.stroke();
+                
+                g1_ctx.fillStyle = '#F8F9FA'; g1_ctx.beginPath();
+                g1_ctx.moveTo(-10, -40); g1_ctx.lineTo(10, -40); g1_ctx.lineTo(14, -10); g1_ctx.lineTo(-14, -10); g1_ctx.closePath();
+                g1_ctx.fill(); g1_ctx.lineWidth = 1; g1_ctx.strokeStyle = '#CCCCCC'; g1_ctx.stroke();
+                
+                g1_ctx.strokeStyle = '#333'; g1_ctx.lineWidth = 4;
+                g1_ctx.beginPath(); g1_ctx.moveTo(0, -30); g1_ctx.lineTo(10 + walkOffset * 10, -15); g1_ctx.stroke();
+                
+                g1_ctx.font = '35px Arial'; g1_ctx.textAlign = 'center'; g1_ctx.textBaseline = 'alphabetic';
+                g1_ctx.fillText('👳‍♂️', 0, -32 + Math.abs(walkOffset) * 2);
+                g1_ctx.restore();
+            },
+            update() {
+                if (g1_keys.left) { this.vx = -this.speed; this.facingRight = false; }
+                else if (g1_keys.right) { this.vx = this.speed; this.facingRight = true; }
+                else { this.vx = 0; }
+                this.x += this.vx; if (this.x < 0) this.x = 0;
+                if (g1_keys.up && this.grounded) { this.vy = this.jumpPower; this.grounded = false; }
+                this.vy += this.gravity; this.y += this.vy; this.grounded = false;
+                if (this.x > g1_cameraX + g1_canvas.width * 0.4) { g1_cameraX = this.x - g1_canvas.width * 0.4; }
+            }
+        };
+
+        const g1_questionsData = [
+            { q: "Yang termasuk SYARAT wajib haji adalah...", a: "Berakal Sehat", b: "Kaya Raya", correct: "A" },
+            { q: "Berhenti atau berdiam diri di Padang Arafah pada 9 Dzulhijjah disebut RUKUN...", a: "Mabit", b: "Wukuf", correct: "B" },
+            { q: "Pakaian khusus berwarna putih yang dipakai saat ibadah haji disebut...", a: "Kain Ihram", b: "Kain Kafan", correct: "A" },
+            { q: "Lari-lari kecil antara bukit Safa dan Marwah disebut...", a: "Thawaf", b: "Sa'i", correct: "B" },
+            { q: "Jika meninggalkan WAJIB haji, maka ia harus membayar denda yang disebut...", a: "Fidyah/Dam", b: "Zakat", correct: "A" }
+        ];
+
+        let g1_blocks = [];
+        const g1_platforms = [
+            { x: 0, y: 400, w: 600, h: 1000 }, { x: 700, y: 350, w: 300, h: 1000 },
+            { x: 1100, y: 300, w: 400, h: 1000 }, { x: 1600, y: 400, w: 600, h: 1000 },
+            { x: 2300, y: 350, w: 800, h: 1000 }
+        ];
+        const g1_goal = { x: 2800, y: 230, w: 100, h: 120 };
+
+        function g1_initBlocks() {
+            g1_blocks = [
+                { x: 300, y: 250, w: 40, h: 40, active: true, qIndex: 0 },
+                { x: 800, y: 200, w: 40, h: 40, active: true, qIndex: 1 },
+                { x: 1250, y: 150, w: 40, h: 40, active: true, qIndex: 2 },
+                { x: 1800, y: 250, w: 40, h: 40, active: true, qIndex: 3 },
+                { x: 2500, y: 200, w: 40, h: 40, active: true, qIndex: 4 }
+            ];
+        }
+
+        function g1_checkCollision(rect1, rect2) {
+            return rect1.x < rect2.x + rect2.w && rect1.x + rect1.w > rect2.x &&
+                   rect1.y < rect2.y + rect2.h && rect1.y + rect1.h > rect2.y;
+        }
+
+        let g1_currentBlock = null;
+        function g1_triggerQuiz(block) {
+            g1_gameState = 'QUIZ';
+            g1_keys.left = g1_keys.right = g1_keys.up = false;
+            g1_currentBlock = block;
+            const qData = g1_questionsData[block.qIndex];
+            
+            document.getElementById('g1_questionText').innerText = qData.q;
+            document.getElementById('g1_answerButtons').innerHTML = `
+                <button onclick="g1_answerQuiz('A')" class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg border-2 border-blue-400 text-lg transition">${qData.a}</button>
+                <button onclick="g1_answerQuiz('B')" class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg border-2 border-blue-400 text-lg transition">${qData.b}</button>
+            `;
+            
+            document.getElementById('g1_feedbackText').classList.add('hidden');
+            document.getElementById('g1_quizModal').classList.remove('hidden');
+            document.getElementById('g1_quizModal').classList.add('flex');
+        }
+
+        window.g1_answerQuiz = function(answer) {
+            const qData = g1_questionsData[g1_currentBlock.qIndex];
+            const feedbackEl = document.getElementById('g1_feedbackText');
+            document.getElementById('g1_answerButtons').innerHTML = '';
+            feedbackEl.classList.remove('hidden');
+            
+            if (answer === qData.correct) {
+                g1_score += 10;
+                document.getElementById('g1_scoreDisplay').innerText = g1_score;
+                feedbackEl.innerText = "✅ BENAR! Jawaban yang tepat.";
+                feedbackEl.className = "mt-4 font-bold text-xl text-green-600";
+            } else {
+                feedbackEl.innerText = "❌ SALAH! Ayo pelajari lagi ya.";
+                feedbackEl.className = "mt-4 font-bold text-xl text-red-600";
+            }
+            g1_currentBlock.active = false;
+            setTimeout(() => {
+                document.getElementById('g1_quizModal').classList.remove('flex');
+                document.getElementById('g1_quizModal').classList.add('hidden');
+                g1_gameState = 'PLAY';
+            }, 1500);
+        }
+
+        function g1_update() {
+            if (g1_gameState !== 'PLAY') return;
+            g1_player.update();
+            
+            if (g1_player.y > g1_canvas.height + 100) {
+                g1_player.x = g1_cameraX + 50; g1_player.y = 50; g1_player.vy = 0;
+                g1_score = Math.max(0, g1_score - 5);
+                document.getElementById('g1_scoreDisplay').innerText = g1_score;
+            }
+            
+            for (let p of g1_platforms) {
+                if (g1_checkCollision(g1_player, p)) {
+                    if (g1_player.vy > 0 && g1_player.y + g1_player.h - g1_player.vy <= p.y) {
+                        g1_player.grounded = true; g1_player.vy = 0; g1_player.y = p.y - g1_player.h;
+                    } else if (g1_player.vx > 0 && g1_player.x + g1_player.w - g1_player.vx <= p.x) {
+                        g1_player.vx = 0; g1_player.x = p.x - g1_player.w;
+                    } else if (g1_player.vx < 0 && g1_player.x - g1_player.vx >= p.x + p.w) {
+                        g1_player.vx = 0; g1_player.x = p.x + p.w;
+                    }
+                }
+            }
+            
+            for (let b of g1_blocks) {
+                if (b.active && g1_checkCollision(g1_player, b)) g1_triggerQuiz(b);
+            }
+            
+            if (g1_checkCollision(g1_player, g1_goal)) {
+                g1_gameState = 'END';
+                document.getElementById('g1_finalScore').innerText = g1_score;
+                document.getElementById('g1_endScreen').classList.remove('hidden');
+                document.getElementById('g1_endScreen').classList.add('flex');
+            }
+        }
+
+        function g1_draw() {
+            g1_ctx.fillStyle = '#87CEEB'; g1_ctx.fillRect(0, 0, g1_canvas.width, g1_canvas.height);
+            g1_ctx.save(); g1_ctx.translate(-g1_cameraX, 0);
+            
+            g1_ctx.fillStyle = '#FFD700'; g1_ctx.beginPath(); g1_ctx.arc(g1_cameraX + 200, 80, 40, 0, Math.PI * 2); g1_ctx.fill();
+            
+            for (let p of g1_platforms) {
+                g1_ctx.fillStyle = '#8B4513'; g1_ctx.fillRect(p.x, p.y + 20, p.w, p.h);
+                g1_ctx.fillStyle = '#32CD32'; g1_ctx.fillRect(p.x, p.y, p.w, 20);
+                g1_ctx.fillStyle = '#D2B48C'; g1_ctx.fillRect(p.x, p.y+20, p.w, 15);
+            }
+            
+            g1_ctx.font = '40px Arial';
+            for (let b of g1_blocks) {
+                if (b.active) {
+                    g1_ctx.fillStyle = '#FFD700'; g1_ctx.fillRect(b.x, b.y, b.w, b.h);
+                    g1_ctx.strokeStyle = '#DAA520'; g1_ctx.strokeRect(b.x, b.y, b.w, b.h);
+                    g1_ctx.fillStyle = '#000'; g1_ctx.font = '30px Arial'; g1_ctx.fillText('❓', b.x + 2, b.y + 32);
+                } else {
+                    g1_ctx.fillStyle = '#A0522D'; g1_ctx.fillRect(b.x, b.y, b.w, b.h);
+                }
+            }
+            
+            g1_ctx.font = '100px Arial'; g1_ctx.fillText('🕋', g1_goal.x, g1_goal.y + g1_goal.h - 10);
+            g1_player.draw(); g1_ctx.restore();
+        }
+
+        function g1_loop() {
+            if (!g1_container.classList.contains('hidden')) {
+                g1_update(); g1_draw();
+            }
+            requestAnimationFrame(g1_loop);
+        }
+
+        window.g1_startGame = function() {
+            document.getElementById('g1_startScreen').style.display = 'none';
+            g1_initBlocks();
+            g1_gameState = 'PLAY';
+        }
+        window.g1_resetGame = function() {
+            g1_player.x = 100; g1_player.y = 100; g1_player.vx = 0; g1_player.vy = 0; g1_cameraX = 0;
+            g1_score = 0; document.getElementById('g1_scoreDisplay').innerText = g1_score;
+            g1_initBlocks();
+            document.getElementById('g1_endScreen').classList.add('hidden');
+            document.getElementById('g1_endScreen').classList.remove('flex');
+            g1_gameState = 'PLAY';
+        }
+        
+        g1_initBlocks();
+        g1_loop();
+
+
+        // ==========================================
+        // GAME 2: LOMPAT MIQAT ZAMANI (Bab 2)
+        // ==========================================
+        const g2_canvas = document.getElementById('gameCanvas2');
+        const g2_ctx = g2_canvas.getContext('2d');
+        const g2_container = document.getElementById('global-game2-container');
+        
+        let g2_gameState = 'START';
+        let g2_score = 0;
+        const g2_keys = { left: false, right: false };
+
+        function g2_resize() {
+            if (!g2_container.classList.contains('hidden')) {
+                const innerCont = document.getElementById('g2_bgContainer');
+                g2_canvas.width = innerCont.clientWidth;
+                g2_canvas.height = innerCont.clientHeight;
+            }
+        }
+        window.addEventListener('resize', g2_resize);
+
+        window.addEventListener('keydown', (e) => {
+            if(g2_gameState !== 'PLAY') return;
+            if(e.code === 'ArrowLeft') g2_keys.left = true;
+            if(e.code === 'ArrowRight') g2_keys.right = true;
+        });
+        window.addEventListener('keyup', (e) => {
+            if(e.code === 'ArrowLeft') g2_keys.left = false;
+            if(e.code === 'ArrowRight') g2_keys.right = false;
+        });
+
+        const g2_btnLeft = document.getElementById('g2_btnLeft');
+        const g2_btnRight = document.getElementById('g2_btnRight');
+        g2_btnLeft.addEventListener('pointerdown', (e) => { e.preventDefault(); g2_keys.left = true; });
+        g2_btnLeft.addEventListener('pointerup', (e) => { e.preventDefault(); g2_keys.left = false; });
+        g2_btnLeft.addEventListener('pointerout', (e) => { e.preventDefault(); g2_keys.left = false; });
+        g2_btnRight.addEventListener('pointerdown', (e) => { e.preventDefault(); g2_keys.right = true; });
+        g2_btnRight.addEventListener('pointerup', (e) => { e.preventDefault(); g2_keys.right = false; });
+        g2_btnRight.addEventListener('pointerout', (e) => { e.preventDefault(); g2_keys.right = false; });
+
+        const g2_questions = [
+            { q: "Miqat Zamani haji dimulai sejak bulan...", a: "Syawal", b: "Ramadhan", correct: "A" },
+            { q: "Berapa lama waktu Miqat Zamani untuk ibadah haji?", a: "2 Bulan 10 Hari", b: "3 Bulan Penuh", correct: "A" },
+            { q: "Batas akhir Miqat Zamani haji adalah pada tanggal...", a: "10 Dzulhijjah", b: "30 Dzulhijjah", correct: "A" },
+            { q: "Apa yang terjadi jika berniat ihram haji pada bulan Ramadhan?", a: "Hajinya tidak sah (jadi umrah)", b: "Hajinya sah tapi berdosa", correct: "A" },
+            { q: "Miqat Zamani memiliki arti sebagai batas...", a: "Waktu", b: "Tempat", correct: "A" }
+        ];
+
+        const g2_player = {
+            x: 200, y: 300, width: 40, height: 50, vx: 0, vy: 0, speed: 6, gravity: 0.4, jumpPower: -9, superJump: -20,
+            draw() {
+                g2_ctx.font = '40px Arial'; g2_ctx.textAlign = 'center'; g2_ctx.save(); g2_ctx.translate(this.x, this.y);
+                if (this.vx < 0) g2_ctx.scale(-1, 1);
+                g2_ctx.fillText('👳‍♂️', 0, 0); g2_ctx.restore();
+            },
+            update() {
+                if (g2_keys.left) this.vx = -this.speed; else if (g2_keys.right) this.vx = this.speed; else this.vx = 0;
+                this.x += this.vx;
+                if (this.x < -this.width/2) this.x = g2_canvas.width + this.width/2;
+                if (this.x > g2_canvas.width + this.width/2) this.x = -this.width/2;
+                this.vy += this.gravity; this.y += this.vy;
+            }
+        };
+
+        let g2_platforms = [];
+        class Platform {
+            constructor(x, y, type) {
+                this.x = x; this.y = y; this.width = 60; this.height = 20; this.type = type;
+                this.vx = (type === 1) ? (Math.random() > 0.5 ? 2 : -2) : 0; this.active = true;
+            }
+            draw() {
+                if (!this.active) return;
+                g2_ctx.save(); g2_ctx.translate(this.x, this.y);
+                g2_ctx.fillStyle = this.type === 2 ? '#FFD700' : 'white';
+                g2_ctx.beginPath(); g2_ctx.arc(0, 0, 15, 0, Math.PI * 2); g2_ctx.arc(20, -10, 20, 0, Math.PI * 2); g2_ctx.arc(40, 0, 15, 0, Math.PI * 2); g2_ctx.fill();
+                if (this.type === 2) { g2_ctx.fillStyle = '#000'; g2_ctx.font = '20px Arial'; g2_ctx.fillText('❓', 15, 5); }
+                g2_ctx.restore();
+            }
+            update() {
+                if (this.type === 1) {
+                    this.x += this.vx;
+                    if (this.x < 0 || this.x > g2_canvas.width - this.width) this.vx *= -1;
+                }
+            }
+        }
+
+        function g2_createStartingPlatforms() {
+            g2_platforms = []; g2_platforms.push(new Platform(g2_canvas.width/2 - 30, g2_canvas.height - 50, 0));
+            let y = g2_canvas.height - 150;
+            while (y > 0) {
+                let x = Math.random() * (g2_canvas.width - 60); let type = 0;
+                if (Math.random() < 0.2) type = 1; if (Math.random() < 0.1) type = 2;
+                g2_platforms.push(new Platform(x, y, type)); y -= (Math.random() * 50 + 60);
+            }
+        }
+
+        function g2_generateNewPlatforms() {
+            let highest = g2_canvas.height;
+            for (let p of g2_platforms) { if (p.y < highest) highest = p.y; }
+            while (highest > -50) {
+                let x = Math.random() * (g2_canvas.width - 60); let type = 0;
+                let moveChance = Math.min(0.2 + (g2_score/10000), 0.6); let quizChance = 0.05;
+                if (Math.random() < moveChance) type = 1; if (Math.random() < quizChance) type = 2;
+                let gap = Math.random() * 50 + 60 + (g2_score/500); highest -= Math.min(gap, 130);
+                g2_platforms.push(new Platform(x, highest, type));
+            }
+        }
+
+        function g2_updateFaseBulan() {
+            const bgContainer = document.getElementById('g2_bgContainer');
+            const monthText = document.getElementById('g2_monthText');
+            if (g2_score < 1500) {
+                monthText.innerText = "Fase: 🌙 Bulan Syawal";
+                bgContainer.style.background = "linear-gradient(to bottom, #1e3a8a 0%, #3b82f6 100%)";
+            } else if (g2_score < 3000) {
+                monthText.innerText = "Fase: 🌓 Bulan Dzulqa'dah";
+                bgContainer.style.background = "linear-gradient(to bottom, #f59e0b 0%, #fbbf24 100%)";
+            } else {
+                monthText.innerText = "Fase: ☀️ 1-10 Dzulhijjah";
+                bgContainer.style.background = "linear-gradient(to bottom, #38bdf8 0%, #bae6fd 100%)";
+            }
+        }
+
+        function g2_triggerQuiz(platform) {
+            g2_gameState = 'QUIZ'; g2_keys.left = g2_keys.right = false; platform.active = false;
+            let q = g2_questions[Math.floor(Math.random() * g2_questions.length)];
+            document.getElementById('g2_quizQuestion').innerText = q.q;
+            
+            let isAFirst = Math.random() > 0.5;
+            let btn1Text = isAFirst ? q.a : q.b; let btn1Val = isAFirst ? 'A' : 'B';
+            let btn2Text = isAFirst ? q.b : q.a; let btn2Val = isAFirst ? 'B' : 'A';
+            
+            document.getElementById('g2_quizOptions').innerHTML = `
+                <button onclick="g2_answerQuiz('${btn1Val}', '${q.correct}')" class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg border-2 border-blue-400 text-sm transition">${btn1Text}</button>
+                <button onclick="g2_answerQuiz('${btn2Val}', '${q.correct}')" class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg border-2 border-blue-400 text-sm transition">${btn2Text}</button>
+            `;
+            document.getElementById('g2_quizFeedback').classList.add('hidden');
+            document.getElementById('g2_quizScreen').classList.remove('hidden');
+        }
+
+        window.g2_answerQuiz = function(selected, correct) {
+            const feedback = document.getElementById('g2_quizFeedback');
+            document.getElementById('g2_quizOptions').innerHTML = ''; feedback.classList.remove('hidden');
+            if (selected === correct) {
+                feedback.innerText = "✅ BENAR! LOMPATAN SUPER!!"; feedback.className = "mt-4 font-bold text-xl text-green-600";
+                g2_player.vy = g2_player.superJump; g2_score += 200;
+            } else {
+                feedback.innerText = "❌ SALAH! Ayo ingat materi Miqat Zamani."; feedback.className = "mt-4 font-bold text-xl text-red-600";
+                g2_player.vy = g2_player.jumpPower;
+            }
+            setTimeout(() => { document.getElementById('g2_quizScreen').classList.add('hidden'); g2_gameState = 'PLAY'; }, 1500);
+        }
+
+        function g2_update() {
+            if (g2_gameState !== 'PLAY') return;
+            g2_player.update();
+            if (g2_player.y < g2_canvas.height / 2) {
+                let dy = (g2_canvas.height / 2) - g2_player.y; g2_player.y = g2_canvas.height / 2;
+                g2_score += Math.floor(dy); document.getElementById('g2_scoreVal').innerText = g2_score;
+                g2_updateFaseBulan();
+                for (let i = 0; i < g2_platforms.length; i++) g2_platforms[i].y += dy;
+            }
+            for (let i = 0; i < g2_platforms.length; i++) {
+                let p = g2_platforms[i]; p.update();
+                if (p.active && g2_player.vy > 0 && g2_player.x > p.x - 20 && g2_player.x < p.x + p.width + 20 && g2_player.y > p.y - 15 && g2_player.y < p.y + 15) {
+                    if (p.type === 2) g2_triggerQuiz(p); else g2_player.vy = g2_player.jumpPower;
+                }
+            }
+            g2_platforms = g2_platforms.filter(p => p.y < g2_canvas.height + 50); g2_generateNewPlatforms();
+            if (g2_player.y > g2_canvas.height + 100) {
+                g2_gameState = 'GAMEOVER'; document.getElementById('g2_finalScore').innerText = g2_score;
+                document.getElementById('g2_gameOverScreen').classList.remove('hidden');
+                document.getElementById('g2_mobileControls').style.display = 'none';
+            }
+        }
+
+        function g2_draw() {
+            g2_ctx.clearRect(0, 0, g2_canvas.width, g2_canvas.height);
+            for (let p of g2_platforms) p.draw();
+            if (g2_gameState === 'PLAY' || g2_gameState === 'QUIZ') g2_player.draw();
+        }
+
+        function g2_loop() {
+            if (!g2_container.classList.contains('hidden')) { g2_update(); g2_draw(); }
+            requestAnimationFrame(g2_loop);
+        }
+
+        window.g2_startGame = function() { document.getElementById('g2_startScreen').classList.add('hidden'); g2_resetGame(); }
+        window.g2_resetGame = function() {
+            document.getElementById('g2_gameOverScreen').classList.add('hidden');
+            document.getElementById('g2_mobileControls').style.display = 'flex';
+            g2_score = 0; document.getElementById('g2_scoreVal').innerText = g2_score;
+            g2_player.x = g2_canvas.width / 2; g2_player.y = 300; g2_player.vy = 0; g2_player.vx = 0;
+            g2_keys.left = g2_keys.right = false; g2_createStartingPlatforms(); g2_updateFaseBulan(); g2_gameState = 'PLAY';
+        }
+        g2_loop();
+
+
+        // ==========================================
+        // KUIS SUSUN URUTAN (GLOBAL UNTUK BAB 1, 2, 3)
+        // (Diadaptasi dari kode React ke Vanilla JS)
+        // ==========================================
+        const q_umrohSteps = [
+            { id: 'u1', title: 'Ihram', desc: 'Niat Umroh di Miqat dan memakai pakaian Ihram.', icon: 'fa-location-dot' },
+            { id: 'u2', title: 'Thawaf', desc: 'Mengelilingi Ka\'bah sebanyak 7 kali.', icon: 'fa-arrows-rotate' },
+            { id: 'u3', title: 'Sa\'i', desc: 'Berjalan dari bukit Shafa ke bukit Marwah sebanyak 7 kali.', icon: 'fa-arrow-right-arrow-left' },
+            { id: 'u4', title: 'Tahallul', desc: 'Mencukur atau memotong sebagian rambut kepala.', icon: 'fa-scissors' }
+        ];
+
+        const q_hajiSteps = [
+            { id: 'h1', title: 'Ihram dari Miqat', desc: 'Niat Haji dan memakai pakaian Ihram.', icon: 'fa-location-dot' },
+            { id: 'h2', title: 'Wukuf di Arafah', desc: 'Hadir dan berdoa di Padang Arafah pada 9 Dzulhijjah.', icon: 'fa-sun' },
+            { id: 'h3', title: 'Mabit di Muzdalifah', desc: 'Singgah di Muzdalifah dan mengumpulkan batu kerikil.', icon: 'fa-moon' },
+            { id: 'h4', title: 'Lempar Jumrah Aqabah', desc: 'Melempar 7 batu kerikil pada 10 Dzulhijjah & Tahallul Awal.', icon: 'fa-bullseye' },
+            { id: 'h5', title: 'Thawaf Ifadhah & Sa\'i', desc: 'Melaksanakan Thawaf rukun haji dan dilanjutkan Sa\'i.', icon: 'fa-arrows-rotate' },
+            { id: 'h6', title: 'Mabit di Mina', desc: 'Menginap di Mina dan melempar 3 Jumrah di hari Tasyrik.', icon: 'fa-campground' },
+            { id: 'h7', title: 'Thawaf Wada\'', desc: 'Thawaf perpisahan sebelum meninggalkan kota Makkah.', icon: 'fa-person-walking-arrow-right' }
+        ];
+
+        let q_gameState = 'menu'; 
+        let q_currentLevel = null;
+        let q_targetSteps = [];
+        let q_availableCards = [];
+        let q_completedSteps = [];
+        let q_mistakes = 0;
+        let q_hintUsed = false;
+
+        const game3Root = document.getElementById('game3-root');
+
+        function q_shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        window.q_startGame = function(level) {
+            q_currentLevel = level;
+            q_targetSteps = level === 'umroh' ? q_umrohSteps : q_hajiSteps;
+            q_availableCards = q_shuffle(q_targetSteps);
+            q_completedSteps = [];
+            q_mistakes = 0;
+            q_hintUsed = false;
+            q_gameState = 'playing';
+            q_render();
+        }
+
+        window.q_handleCardClick = function(cardId) {
+            const card = q_availableCards.find(c => c.id === cardId);
+            const currentExpectedStep = q_targetSteps[q_completedSteps.length];
+
+            if (card.id === currentExpectedStep.id) {
+                q_completedSteps.push(card);
+                q_availableCards = q_availableCards.filter(c => c.id !== card.id);
+                q_showToast('success', 'Masya Allah! Tepat sekali.');
+                q_hintUsed = false;
+                
+                if (q_completedSteps.length === q_targetSteps.length) {
+                    setTimeout(() => { q_gameState = 'success'; q_render(); }, 800);
+                } else { q_render(); }
+            } else {
+                q_mistakes++;
+                q_showToast('error', 'Kurang tepat, coba ingat lagi urutannya!');
+            }
+        }
+
+        window.q_showHint = function() {
+            if(q_hintUsed) return;
+            const currentExpectedStep = q_targetSteps[q_completedSteps.length];
+            q_showToast('info', `Bantuan: Langkah selanjutnya adalah ${currentExpectedStep.title}`);
+            q_hintUsed = true;
+            q_render();
+        }
+
+        function q_showToast(type, message) {
+            const toastEl = document.getElementById('q-toast');
+            if(!toastEl) return;
+            let bgClass = type === 'success' ? 'bg-green-100 text-green-800 border-green-200' : 
+                          type === 'error' ? 'bg-red-100 text-red-800 border-red-200' : 
+                          'bg-yellow-100 text-yellow-800 border-yellow-200';
+            let iconClass = type === 'success' ? 'fa-circle-check text-green-600' : 
+                            type === 'error' ? 'fa-circle-xmark text-red-600' : 
+                            'fa-circle-question text-yellow-600';
+
+            toastEl.innerHTML = `<div class="flex items-center gap-2 px-4 py-3 rounded-xl shadow-sm border ${bgClass} fade-in"><i class="fa-solid ${iconClass} text-xl"></i><span class="font-medium text-sm">${message}</span></div>`;
+            setTimeout(() => { toastEl.innerHTML = ''; }, 2500);
+        }
+
+        function q_render() {
+            if (q_gameState === 'menu') {
+                game3Root.innerHTML = `
+                <div class="h-full flex flex-col items-center justify-center p-4 fade-in">
+                    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-100">
+                        <div class="bg-emerald-600 p-8 text-center text-white">
+                            <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <h2 class="text-3xl font-bold mb-2">Perjalanan Suci</h2>
+                            <p class="text-emerald-100">Game Edukasi Rangkaian Haji & Umroh</p>
+                        </div>
+                        <div class="p-8 flex flex-col gap-4">
+                            <p class="text-center text-gray-600 mb-4">Pilih mode permainan untuk mulai mengasah ingatanmu tentang urutan ibadah.</p>
+                            <button onclick="q_startGame('umroh')" class="w-full py-4 px-6 bg-white border-2 border-emerald-500 text-emerald-700 rounded-xl font-bold text-lg hover:bg-emerald-50 transition-all flex items-center justify-between group">
+                                <div class="flex items-center gap-3"><i class="fa-solid fa-arrows-rotate text-emerald-500"></i><span>Level 1: Umroh</span></div>
+                                <i class="fa-solid fa-play text-emerald-400"></i>
+                            </button>
+                            <button onclick="q_startGame('haji')" class="w-full py-4 px-6 bg-emerald-600 text-white rounded-xl font-bold text-lg hover:bg-emerald-700 transition-all flex items-center justify-between shadow-md shadow-emerald-200 group">
+                                <div class="flex items-center gap-3"><i class="fa-solid fa-campground text-emerald-200"></i><span>Level 2: Haji</span></div>
+                                <i class="fa-solid fa-play text-emerald-300"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            } 
+            else if (q_gameState === 'success') {
+                let score = 100 - (q_mistakes * 10); if (score < 0) score = 10;
+                game3Root.innerHTML = `
+                <div class="h-full flex flex-col items-center justify-center p-4 fade-in">
+                    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 text-center border border-emerald-100">
+                        <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6 text-yellow-500 text-5xl"><i class="fa-solid fa-medal"></i></div>
+                        <h2 class="text-3xl font-bold text-emerald-800 mb-2">Alhamdulillah!</h2>
+                        <p class="text-gray-600 mb-6">Kamu telah berhasil mengurutkan rangkaian ibadah ${q_currentLevel === 'umroh' ? 'Umroh' : 'Haji'} dengan benar.</p>
+                        <div class="bg-gray-50 rounded-xl p-4 mb-8">
+                            <p class="text-sm text-gray-500 font-semibold uppercase tracking-wide">Skor Kamu</p>
+                            <p class="text-4xl font-black text-emerald-600">${score}</p>
+                            <p class="text-sm text-gray-500 mt-2">Salah memilih: ${q_mistakes} kali</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="q_gameState='menu'; q_render();" class="flex-1 py-3 px-4 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 shadow-sm transition">Menu Utama</button>
+                            <button onclick="q_startGame('${q_currentLevel}')" class="flex-1 py-3 px-4 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 shadow-sm transition">Main Lagi</button>
+                        </div>
+                    </div>
+                </div>`;
+            } 
+            else if (q_gameState === 'playing') {
+                let timelineHtml = q_targetSteps.map((step, index) => {
+                    const isCompleted = q_completedSteps[index];
+                    const isCurrent = index === q_completedSteps.length;
+                    
+                    if(isCompleted) {
+                        return `<div class="relative flex gap-4 z-10"><div class="w-12 h-12 rounded-full flex items-center justify-center border-4 bg-emerald-500 border-emerald-200 text-white font-bold">${index + 1}</div><div class="flex-1 pt-2"><div class="bg-emerald-50 rounded-lg p-3 border border-emerald-100 fade-in"><h3 class="font-bold text-emerald-800 text-sm">${isCompleted.title}</h3><p class="text-xs text-emerald-600 mt-1">${isCompleted.desc}</p></div></div></div>`;
+                    } else if(isCurrent) {
+                        return `<div class="relative flex gap-4 z-10"><div class="w-12 h-12 rounded-full flex items-center justify-center border-4 bg-white border-yellow-400 text-gray-400 shadow-[0_0_15px_rgba(250,204,21,0.4)]">${index + 1}</div><div class="flex-1 pt-2"><div class="h-10 border-2 border-dashed border-yellow-300 rounded-lg bg-yellow-50 flex items-center px-3"><span class="text-xs text-yellow-700 font-medium animate-pulse">Pilih langkah selanjutnya...</span></div></div></div>`;
+                    } else {
+                        return `<div class="relative flex gap-4 z-10"><div class="w-12 h-12 rounded-full flex items-center justify-center border-4 bg-gray-50 border-gray-100 text-gray-300">${index + 1}</div><div class="flex-1 pt-2"><div class="h-10 border-2 border-dashed border-gray-200 rounded-lg bg-gray-50 flex items-center px-3"><span class="text-xs text-gray-400 font-medium">Langkah belum terbuka</span></div></div></div>`;
+                    }
+                }).join('');
+
+                let cardsHtml = q_availableCards.map(card => `
+                    <button onclick="q_handleCardClick('${card.id}')" class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-emerald-400 hover:-translate-y-1 hover:shadow-md transition text-left flex items-start gap-4 group">
+                        <div class="p-3 bg-emerald-50 rounded-lg text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white transition"><i class="fa-solid ${card.icon} text-xl w-6 text-center"></i></div>
+                        <div><h3 class="font-bold text-gray-800 mb-1">${card.title}</h3><p class="text-xs text-gray-500 leading-relaxed">${card.desc}</p></div>
+                    </button>
+                `).join('');
+
+                if(q_availableCards.length === 0) cardsHtml = `<div class="col-span-1 sm:col-span-2 flex flex-col items-center justify-center p-12 text-gray-400 border-2 border-dashed border-gray-200 rounded-xl fade-in"><i class="fa-solid fa-circle-check text-5xl text-emerald-300 mb-4"></i><p class="font-medium">Semua urutan telah tersusun!</p></div>`;
+
+                let hintClass = q_hintUsed ? 'bg-emerald-700/50 text-emerald-300 cursor-not-allowed' : 'bg-yellow-400 text-yellow-900 hover:bg-yellow-300 shadow-sm';
+
+                game3Root.innerHTML = `
+                <div class="flex flex-col h-full fade-in">
+                    <header class="bg-emerald-600 text-white p-4 shadow-md sticky top-0 z-10 flex justify-between items-center">
+                        <button onclick="q_gameState='menu'; q_render();" class="flex items-center gap-2 hover:text-emerald-200 font-medium"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+                        <h1 class="text-lg font-bold capitalize">Perjalanan ${q_currentLevel}</h1>
+                        <button onclick="q_showHint()" class="flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-bold transition-colors ${hintClass}"><i class="fa-solid fa-circle-question"></i> Bantuan</button>
+                    </header>
+                    <div class="flex-1 w-full max-w-5xl mx-auto p-6 flex flex-col md:flex-row gap-8 overflow-y-auto">
+                        <div class="w-full md:w-1/3 bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 relative">
+                            <h2 class="font-bold text-gray-700 border-b pb-3 mb-6 flex justify-between items-center">
+                                <span>Urutan Ibadah</span><span class="text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full text-xs">${q_completedSteps.length} / ${q_targetSteps.length}</span>
+                            </h2>
+                            <div class="relative space-y-6"><div class="absolute left-6 top-4 bottom-4 w-0.5 bg-emerald-100 z-0"></div>${timelineHtml}</div>
+                        </div>
+                        <div class="w-full md:w-2/3 flex flex-col">
+                            <div class="mb-4"><h2 class="text-2xl font-bold text-gray-800 mb-1">Pilih Urutan yang Tepat</h2><p class="text-sm text-gray-500">Klik kartu di bawah ini sesuai dengan urutan pelaksanaan ibadah.</p></div>
+                            <div id="q-toast" class="h-14 mb-4"></div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${cardsHtml}</div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+        }
+        
+        q_render(); // Inisialisasi awal kuis
+        
+        // Buka Bab 1 Secara Default
+        window.onload = () => {
+            navigate('bab1-1', 'materi', 'btn-bab1-1');
+        };
+    </script>
+</body>
+</html>
